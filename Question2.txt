@@ -1,0 +1,5 @@
+How to optimize a page thats loading too slow
+
+1. I'd use caching to cache the non changing contents of the website on the browser so that the website doesnt have to fetch all the content from the servers everytime the page is refreshed.
+2.I would compress the images that are being used in the website to help the website load faster.
+3.I would also combine multiple javascript and css files into one to prevent multiple files having to be retrieved

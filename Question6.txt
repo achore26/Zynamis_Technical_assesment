@@ -1,0 +1,5 @@
+One common git command I use often 
+    -I use the "git init" command often as that's the way i set up git tracking on directories.
+
+Common problem faced while using git
+    -Every time I tried to push my code, Git kept asking for my email and GitHub token.I learned to fix it by setting environment variables and configuring Git permanently on my machine.

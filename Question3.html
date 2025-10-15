@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>User Profile Example</title>
+</head>
+<body>
+  <!--div where the messages will be shown -->
+   <div id="message"></div>
+
+  <!-- heading of the page -->
+  <h3>User Profile</h3>
+
+  <!-- This is the div where the user data will be rendered -->
+  <div id="user"></div>
+
+  <script>
+    //saved the API url in a variable 
+    var Url = "https://jsonplaceholder.typicode.com/users/1";
+
+    // Using the Fetch() JS API to handle the API request
+    fetch(Url, {method: 'GET', headers: {'Accept': 'application/json'}})
+
+    // This fuction is responible for the response from the server, extrats it in json formart and indicates the status code incase there is an error
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error("Network response was not ok. Status: " + response.status);
+        }
+        return response.json();
+    })
+
+    // a function to display the data we have collected
+    .then(function(data) {
+
+        // Gets the div id where the information we retrieve will be rendered.
+        var userDiv = document.getElementById("user");
+
+        // Displays the data captured from the json and renders it on the frontend 
+        userDiv.innerHTML =
+          "<p><b>Name:</b> " + data.name + "</p>" +
+          "<p><b>Username:</b> " + data.username + "</p>" +
+          "<p><b>Email:</b> " + data.email + "</p>" +
+          "<p><b>Phone:</b> " + data.phone + "</p>" +
+          "<p><b>Website:</b> " + data.website + "</p>" +
+          "<p><b>Company:</b> " + data.company.name + "</p>" +
+          "<p><b>Address:</b> " +
+            data.address.suite + ", " +
+            data.address.street + ", " +
+            data.address.city + " - " +
+            data.address.zipcode + "</p>";
+    })
+    // Handle any errors that might occur by catching the error and displaying it as a message
+    .catch(function(error) {
+        document.getElementById("message").textContent = "Error: " + error.message;
+        console.error("Error fetching user data:", error);
+    });
+  </script>
+
+</body>
+</html>

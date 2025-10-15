@@ -1,3 +1,5 @@
+#Approach is to generate a list that we can use to populate the fucntion first then we will arrange the function in descending order so that we can capture the second largest number which should now be at index 1 of the list.
+
 
 import random
 #this will import a liblary to help generate random numbers for the list.
